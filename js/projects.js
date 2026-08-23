@@ -47,7 +47,7 @@ const PROJECTS = [
     title: "Financial Scaling of a Network of VSLA Groups",
     client: "Hail & Cotton",
     platform: "Looker Studio",
-    url: "https://datastudio.google.com/s/kJtdPbv5rQA",
+    url: "https://equipgroup-mw.github.io/H-C_Demo/",
     thumbnail: "assets/thumbs/H&C.jpg", // Matches H&C.jpg
     accent: "slate",
     size: "tall"
