@@ -77,7 +77,7 @@ const PROJECTS = [
     title: "Magic Wall for 2025 Malawi Elections",
     client: "Mibawa",
     platform: "Custom Build",
-    url: "https://danyankho.github.io/Elections2025-App/",
+    url: "https://equipgroup-mw.github.io/Elections2025-App/",
     thumbnail: "assets/thumbs/mibawa.jpg", // Matches mibawa.jpg
     accent: "gold",
     size: "large"
