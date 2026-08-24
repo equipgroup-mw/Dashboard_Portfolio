@@ -87,7 +87,7 @@ const PROJECTS = [
     title: "The Youth Entrepreneurship for the Future of Agriculture",
     client: "MAFECO / AGRA",
     platform: "Looker Studio",
-    url: "https://equipgroup-mw.github.io/apatsa-dashboard/",
+    url: "https://equipgroup-mw.github.io/apatsa-demo/",
     thumbnail: "assets/thumbs/mafeco.png", // Matches mafeco.png
     accent: "slate",
     size: "normal"
