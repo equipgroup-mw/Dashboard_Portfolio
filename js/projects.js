@@ -67,7 +67,7 @@ const PROJECTS = [
     title: "Verification of Financial & Entrepreneurial Scaling",
     client: "Zantchito",
     platform: "Tableau",
-    url: "https://equipgroup-mw.github.io/Zantchito/",
+    url: "https://equipgroup-mw.github.io/Zan-Demo/",
     thumbnail: "assets/thumbs/Z.png", // Matches Z.png
     accent: "navy",
     size: "normal"
