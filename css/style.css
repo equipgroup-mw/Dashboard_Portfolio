@@ -114,7 +114,7 @@ a{ color:inherit; text-decoration:none; }
   display:flex; 
   align-items: stretch; /* Stretch inner container to full height */
   padding-top:var(--header-h);
-  background:var(--navy-deep);
+  background:var(--navy);
   overflow:hidden;
   color:var(--white);
 }
