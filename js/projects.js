@@ -36,7 +36,7 @@ const PROJECTS = [
     id: "dcafs-ngo-impact",
     title: "NGO's Impact on the Nation",
     client: "DCAFS & TIPDeP",
-    platform: "Power BI",
+    platform: "Custom Build",
     url: "https://equipgroup-mw.github.io/DCAFS-dashboard/",
     thumbnail: "assets/thumbs/m.png", // Matches DCAFS.png
     accent: "navy",
@@ -46,7 +46,7 @@ const PROJECTS = [
     id: "financial-scaling-vsla",
     title: "Financial Scaling of a Network of VSLA Groups",
     client: "Hail & Cotton",
-    platform: "Looker Studio",
+    platform: "Custom Build",
     url: "https://equipgroup-mw.github.io/H-C_Demo/",
     thumbnail: "assets/thumbs/H&C.jpg", // Matches H&C.jpg
     accent: "slate",
@@ -66,7 +66,7 @@ const PROJECTS = [
     id: "verification-financial-scaling",
     title: "Verification of Financial & Entrepreneurial Scaling",
     client: "Zantchito",
-    platform: "Tableau",
+    platform: "Custom Build",
     url: "https://equipgroup-mw.github.io/Zan-Demo/",
     thumbnail: "assets/thumbs/Z.png", // Matches Z.png
     accent: "navy",
@@ -86,7 +86,7 @@ const PROJECTS = [
     id: "youth-entrepreneurship-agriculture",
     title: "The Youth Entrepreneurship for the Future of Agriculture",
     client: "MAFECO / AGRA",
-    platform: "Looker Studio",
+    platform: "Custom Build",
     url: "https://equipgroup-mw.github.io/apatsa-demo/",
     thumbnail: "assets/thumbs/mafeco.png", // Matches mafeco.png
     accent: "slate",
