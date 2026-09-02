@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Equip &mdash; Dashboards</title>
+<title>Equip Dashboards</title>
 <meta name="description" content="A portfolio of data dashboards built by Equip Group.">
-<!-- Updated favicon to point to assets/brandicon.png -->
-<link rel="icon" href="assets/brandicon.png">
+<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="assets/brandicon.png" />
+<link rel="apple-touch-icon" href="assets/brandicon.png" />
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,9 +26,9 @@
 
   <!-- ============ HERO ============ -->
   <section class="hero">
-    <!-- Decorative drifting pattern background -->
+    <!-- Added the missing hero pattern div for your animated background -->
     <div class="hero-pattern" aria-hidden="true"></div>
-
+    
     <div class="container hero-inner">
       <div class="hero-text">
         <span class="eyebrow">Data &amp; Insights Portfolio</span>
@@ -98,7 +99,7 @@
       <div>
         <span class="eyebrow">Get in touch</span>
         <h2>Let's talk data.</h2>
-        <p class="contact-lead">Have a dashboard, evaluation or data system you'd like our help with? Reach out &mdash; we'd love to hear about it.</p>
+        <p class="contact-lead">Have a dashboard, evaluation or data system you'd like our help with? Reach out, we'd love to hear about it.</p>
         <div class="socials">
           <a href="https://www.linkedin.com/company/equip-grp/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://www.whatsapp.com/channel/0029Vb49T0v8aKvJpsjA6q3H" target="_blank" rel="noopener">Whatsapp</a>
@@ -138,7 +139,7 @@
       </nav>
     </div>
     
-    <span class="footer-copy">&copy; <span id="year"></span> Equip Group. Innovative Solutions, Abundant Future.</span>
+    <span class="footer-copy">&copy; <span id="year"></span> Equip Group - Data Division, 2026</span>
   </div>
 </footer>
 
@@ -146,21 +147,9 @@
   <svg viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5L5 12M12 5L19 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </a>
 
+<!-- FIXED SCRIPT IMPORTS: Anime.js first, then projects, then main.js ONCE -->
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
 <script src="js/projects.js"></script>
 <script src="js/main.js"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const viewDashBtn = document.querySelector('.btn-gold');
-    
-    if (viewDashBtn) {
-      viewDashBtn.addEventListener('click', () => {
-        // Add the class that triggers the CSS slow-down
-        document.body.classList.add('slowed');
-        
-        // Let the smooth browser scroll handle the rest (#work)
-      });
-    }
-  });
-</script>
 </body>
 </html>
