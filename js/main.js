@@ -99,17 +99,30 @@
     grid.appendChild(frag);
   }
 
+  // ============================================================
+  // ANIME.JS SCROLL REVEALS
+  // ============================================================
   function revealOnScroll() {
     var items = document.querySelectorAll(".tile, .reveal");
     if (!("IntersectionObserver" in window)) {
-      items.forEach(function (el) { el.classList.add("is-visible"); });
+      items.forEach(function (el) { 
+        el.classList.add("is-visible"); 
+        anime.set(el, { opacity: 1, translateY: 0 });
+      });
       return;
     }
+
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
+            anime({
+              targets: entry.target,
+              opacity: [0, 1],
+              translateY: [26, 0],
+              duration: 800,
+              easing: 'easeOutCubic'
+            });
             io.unobserve(entry.target);
           }
         });
@@ -119,81 +132,133 @@
     items.forEach(function (el) { io.observe(el); });
   }
 
+  // ============================================================
+  // ANIME.JS HERO ENTRANCE (Smooth Apple-style ease with overshoot)
+  // ============================================================
+  function animateHero() {
+    // Custom cubic-bezier tuned for a smooth, visible overshoot
+    // The '2.95' makes it elegantly push past the target before settling
+    var appleEase = 'cubicBezier(.22, 2.95, .36, 1)';
+    var dropDistance = 40; 
+
+    var tl = anime.timeline({
+      easing: appleEase,
+      duration: 1100 
+    });
+
+    tl.add({
+      targets: '.hero .eyebrow',
+      opacity: [0, 1],
+      translateY: [dropDistance, 0],
+      delay: 100
+    })
+    .add({
+      targets: '.hero h1',
+      opacity: [0, 1],
+      translateY: [dropDistance, 0],
+    }, '-=700') 
+    .add({
+      targets: '.hero p',
+      opacity: [0, 1],
+      translateY: [dropDistance, 0],
+    }, '-=800')
+    .add({
+      targets: '.hero-actions',
+      opacity: [0, 1],
+      translateY: [dropDistance, 0],
+    }, '-=800')
+    .add({
+      targets: '.hero-icon',
+      opacity: [0, 1],
+      // Starts smaller so the overshoot makes it pop beautifully
+      scale: [0.75, 1], 
+      duration: 1400
+    }, '-=1000'); 
+  }
+
+  // ============================================================
+  // ANIME.JS MAGNETIC BUTTONS
+  // ============================================================
+  function initMagneticButtons() {
+    var magnets = document.querySelectorAll('.btn-gold');
+    if (!magnets.length || window.matchMedia('(hover: none)').matches) return;
+
+    magnets.forEach(function(magnet) {
+      magnet.addEventListener('mousemove', function(e) {
+        var rect = magnet.getBoundingClientRect();
+        var relX = e.clientX - rect.left - rect.width / 2;
+        var relY = e.clientY - rect.top - rect.height / 2;
+
+        anime({
+          targets: magnet,
+          translateX: relX * 0.2,
+          translateY: relY * 0.2,
+          duration: 400,
+          easing: 'easeOutQuad'
+        });
+      });
+
+      magnet.addEventListener('mouseleave', function() {
+        anime({
+          targets: magnet,
+          translateX: 0,
+          translateY: 0,
+          duration: 600,
+          easing: 'easeOutElastic(1, .6)'
+        });
+      });
+    });
+  }
+
+  // ============================================================
+  // HEADER SCROLL STATE (Hide outside hero)
+  // ============================================================
   function headerScrollState() {
     var header = document.querySelector(".site-header");
+    var hero = document.querySelector(".hero");
     var backToTop = document.querySelector(".back-to-top");
-    if (!header) return;
+    
+    if (!header || !hero) return;
+
     function onScroll() {
-      var y = window.scrollY || document.documentElement.scrollTop;
-      header.classList.toggle("scrolled", y > 40);
-      if (backToTop) backToTop.classList.toggle("show", y > 800);
+      var currentScrollY = window.scrollY || document.documentElement.scrollTop;
+      
+      // Toggle dark background if scrolled past 40px
+      header.classList.toggle("scrolled", currentScrollY > 40);
+      
+      // Show/hide back to top button
+      if (backToTop) backToTop.classList.toggle("show", currentScrollY > 800);
+
+      // Hide header when scrolled past the hero section
+      if (currentScrollY > hero.offsetHeight) {
+        header.classList.add("hidden");
+      } else {
+        header.classList.remove("hidden");
+      }
     }
+    
     document.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   }
 
-  function countUp(el) {
-    var target = parseFloat(el.getAttribute("data-count"));
-    var decimals = el.getAttribute("data-decimals") ? parseInt(el.getAttribute("data-decimals"), 10) : 0;
-    var duration = 1400;
-    var start = null;
-
-    function step(ts) {
-      if (start === null) start = ts;
-      var progress = Math.min((ts - start) / duration, 1);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      var value = target * eased;
-      el.textContent = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString();
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = decimals ? target.toFixed(decimals) : target.toLocaleString();
-    }
-    requestAnimationFrame(step);
-  }
-
-  function statCounters() {
-    var stats = document.querySelectorAll("[data-count]");
-    if (!stats.length) return;
-    if (!("IntersectionObserver" in window)) {
-      stats.forEach(countUp);
-      return;
-    }
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            countUp(entry.target);
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.6 }
-    );
-    stats.forEach(function (el) { io.observe(el); });
-  }
-
-  // ---------------------------------------------------------
-  // ---------------------------------------------------------
+  // ============================================================
   // DYNAMIC VIEWPORT HEIGHT (Fixes mobile address bar jump)
-  // ---------------------------------------------------------
+  // ============================================================
   function setHeroHeight() {
     var hero = document.querySelector('.hero');
     if (hero) {
-      // 100dvh handles modern browsers, but this is a fallback for older ones
-      // ADDED: 'px' to the end of this string so it applies correctly!
       hero.style.height = window.innerHeight + 'px';
     }
   }
 
-  // ---------------------------------------------------------
-  // LOAD HERO SVG EXTERNALLY
-  // ---------------------------------------------------------
-  // Fetches the SVG from the assets folder and injects it inline 
-  // so that CSS `color` (currentColor) applies correctly.
+  // ============================================================
+  // LOAD HERO SVG
+  // ============================================================
   function loadHeroSVG() {
     var svgContainer = document.getElementById("hero-logo-svg");
     if (!svgContainer) return;
 
-    var svgUrl = "assets/equip-logo-large.svg"; // Path to your uploaded SVG
+    var svgUrl = "assets/equip-logo-large.svg"; 
 
     fetch(svgUrl)
       .then(function (response) {
@@ -201,40 +266,33 @@
         return response.text();
       })
       .then(function (svgText) {
-        // Create a temporary element to parse the SVG text
         var temp = document.createElement("div");
         temp.innerHTML = svgText;
         var svgElement = temp.querySelector("svg");
 
         if (svgElement) {
-          // Ensure it scales to fit the container perfectly
           svgElement.setAttribute("width", "100%");
           svgElement.setAttribute("height", "100%");
-          // Remove the broken img tag and inject the actual SVG
           svgContainer.parentNode.replaceChild(svgElement, svgContainer);
         }
       })
       .catch(function (err) {
         console.warn("Could not load hero SVG:", err);
-        // Fallback: if fetch fails (e.g. local file:// restrictions), just assign as src
         svgContainer.src = svgUrl; 
       });
   }
 
+  // ============================================================
+  // INITIALIZE ON DOM LOAD
+  // ============================================================
   document.addEventListener("DOMContentLoaded", function () {
     renderGrid();
     revealOnScroll();
     headerScrollState();
-    statCounters();
-
-    var year = document.getElementById("year");
-    if (year) year.textContent = new Date().getFullYear();
-
-    // Initialize dynamic hero height
     setHeroHeight();
     window.addEventListener('resize', setHeroHeight);
-
-    // Load the large SVG projection
     loadHeroSVG();
+    animateHero();
+    initMagneticButtons();
   });
 })();
